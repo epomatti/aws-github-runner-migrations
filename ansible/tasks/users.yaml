@@ -1,0 +1,10 @@
+- name: Create docker group
+  ansible.builtin.group:
+    name: docker
+    state: present
+
+- name: Add user to docker group
+  ansible.builtin.user:
+    name: "{{ runner_user }}"
+    groups: docker
+    append: true

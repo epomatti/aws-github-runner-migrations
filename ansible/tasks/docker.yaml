@@ -1,0 +1,17 @@
+- name: Docker daemon
+  ansible.builtin.copy:
+    src: files/docker/daemon.json
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart docker
+
+- name: Set containerd data directory
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/containerd/config.toml
+    regexp: '^root\s*='
+    line: 'root = "/data/disk001/containerd-data"'
+    insertbefore: '^\['
+  notify: Restart containerd

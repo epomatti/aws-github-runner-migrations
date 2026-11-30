@@ -1,0 +1,8 @@
+{
+  "data-root": "/data/disk001/docker-data",
+  "log-driver": "local",
+  "log-opts": {
+    "max-size": "20m",
+    "max-file": "5"
+  }
+}
